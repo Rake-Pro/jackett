@@ -4,8 +4,8 @@
 # ships a self-contained .NET build for linux-musl-x64; the image adds only the
 # native libraries that runtime loads. VERSION is the upstream release tag.
 FROM ghcr.io/rake-pro/alpine-base:1.0@sha256:ae35f4dc6176b30b4f3c5b34d41d9dc499a2c0b86fabac58ed7fd8e9a4a4783c AS fetch
-ARG VERSION="v0.25.212"
-ARG SHA256="bbe3875c9c05a51cf1547a72bf32ccde4d84ea0387e5138604c2f9fe1839521b"
+ARG VERSION="v0.25.221"
+ARG SHA256="085b83ad4c17ee2cf3d9acfc0fd4db26a21356042f15f892461f3ca1ed5b540f"
 RUN apk add --no-cache curl \
     && mkdir -p /out/bin \
     && curl -fsSL -o /tmp/app.tgz \
