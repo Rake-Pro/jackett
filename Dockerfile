@@ -3,7 +3,7 @@
 # Jackett on the shared Alpine base, rootless from the first process. Upstream
 # ships a self-contained .NET build for linux-musl-x64; the image adds only the
 # native libraries that runtime loads. VERSION is the upstream release tag.
-FROM ghcr.io/rake-pro/alpine-base:1.0@sha256:b43089cace7198534cc8b5d30a7af246f14be435bb479e02d31f294d7c88d97b AS fetch
+FROM ghcr.io/rake-pro/alpine-base:1.0@sha256:50683307a26b25931640ef9bfb9e95c3d6ee458058aa231e29db9b24d9d05017 AS fetch
 ARG VERSION="v0.25.407"
 ARG SHA256="b7caed70f42a677a296744e0e00e38e1dfda3f6029be1a80992f51180451b61d"
 RUN apk add --no-cache curl \
@@ -15,7 +15,7 @@ RUN apk add --no-cache curl \
     && rm -rf /out/bin/JackettUpdater* /tmp/app.tgz \
     && chmod -R u=rwX,go=rX /out
 
-FROM ghcr.io/rake-pro/alpine-base:1.0@sha256:b43089cace7198534cc8b5d30a7af246f14be435bb479e02d31f294d7c88d97b
+FROM ghcr.io/rake-pro/alpine-base:1.0@sha256:50683307a26b25931640ef9bfb9e95c3d6ee458058aa231e29db9b24d9d05017
 ARG VERSION
 LABEL org.opencontainers.image.source="https://github.com/Rake-Pro/jackett" \
       org.opencontainers.image.version="${VERSION}"
